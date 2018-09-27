@@ -10,6 +10,8 @@ En el extremo derecho del diagrama se ven todas las clases que son utilizadas po
 
 ### Aplicación servidor
 
+![DIAGRAMA DEL SERVIDOR](Dots/ImagesWiki/servidorDiagrama.png)
+
 En el diagrama de clases anterior se puede visualizar todo el programa encargado del funcionamiento del servidor. Su clases principales son _ServerController  _y _Grid_, ya que estas son el controlador de la aplicación y la estructura principal de datos respectivamente. 
 
 _ServerController _tiene varias relaciones de uso con las siguientes clases: _DataPack, DotConnectionPack, RegisterPack_ y _ToFigurePack_. El controlador usa estas clases para la transferencia de datos con el cliente a través de _Sockets_. Además, mantiene dos relaciones de agregación con la clase _Player_, ya que el controlador tiene dos atributos de este tipo para representar cada jugador en la partida.
