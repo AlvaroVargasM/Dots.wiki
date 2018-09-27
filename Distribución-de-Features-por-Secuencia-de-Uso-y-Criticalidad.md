@@ -1,4 +1,4 @@
-
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/distribucion.PNG)
 
 Esta distribución de características se basa en las pautas mencionadas por Jeff Patton en su escrito _How you Slice It_ (2005). 
 
