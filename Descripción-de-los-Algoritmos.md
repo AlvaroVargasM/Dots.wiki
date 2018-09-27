@@ -68,17 +68,17 @@ IMAGEN
 
 La base del funcionamiento de este algoritmo se basa en un _hash map_ llamado _dotsLocations_, llenado dentro de un _for loop_ en el método _fillLocationHashMap_.
 
-IMAGEN
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/M1.JPG)
 
 Este tiene almacenado el número identificador de todos los puntos, que van desde 1 a 25, así como las coordenadas x e y correspondientes a su centro dentro del objeto _JPanel GameFrame_.
 
 La acción se desencadena cuando el jugador pulsa el botón izquierdo del mouse sobre el área de un punto, este _input_ se detecta a través de la interfaz _Mouse Listener_, exactamente en su método _mousePressed_. 
 
-IMAGEN
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/M2.JPG)
 
 Dentro de este método lo primero que se hace es verificar si la variable, de tipo entero, _firstLinkDot_ es igual a 0, ya que este es su valor inicial, de manera que se emplea como punto de referencia para determinar si es la primera o segunda pulsación. En caso de ser la primera pulsación _firstLinkDot_ se iguala a la variable _dotNumber_, cuyo valor se obtiene al emplear el método _getDotPosition_ para extraer el número de identificación del botón.. Si se trata de la segunda pulsación se guarda el número de identificación del punto en la variable _secondLinkDot_ y se llama al método _linkDots_ utilizando los centros de los puntos como argumentos (estos son variables de tipo _Point_ que guardan dos números), estos son obtenidos del _hash map_ mencionado con el números de identificación como _keys_.
 
-IMAGEN
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/M3.JPG)
 
 En el método _linkDots_ se crea un objeto de tipo _Line2D.Double_ con las variables _Point_  de los puntos pulsados y se añade a la lista enlazada _lineList_. Esta lista es recorrida en el método sobrescrito _paintComponent_ de la clase, donde se pinta cada objeto línea en la lista sobre el _JPanel_.
 
@@ -90,14 +90,14 @@ En el método _linkDots_ se crea un objeto de tipo _Line2D.Double_ con las varia
 
 Este algoritmo inicia con el controlador del cliente recibiendo un paquete de clase _ToFigurePack_.
 
-IMAGEN
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/M4.JPG)
 
 Este paquete contiene una lista enlazada con una serie de números enteros correspondientes a todos los puntos que conforman la nueva figura. Una vez recibida, se llama al método _generateFigure_ de la clase _GameFrame_ con la lista como argumento.
 
-IMAGEN
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/M5.JPG)
 
 En este método lo primero que se hace es crear un objeto de tipo _GeneralPath_. A continuación se utiliza un _for loop_ para recorrer la lista, hay que tener en cuenta que un _GeneralPath_ necesita un punto inicial para comenzar a agregar conexiones, el cual se establece con el método _moveTo_, por esta razón se utiliza un simple booleano para correr un condicional _if_ únicamente con el primer punto de la lista, el resto de puntos se agregan con el método _lineTo_. Cabe mencionar que para estos últimos dos métodos se emplea el _hash map dotLocations_ para obtener las coordenadas exactas del centro del punto. A continuación se procede a cerrar la figura con _closePath_, y se añade a la lista enlazada _linkedFiguresList_.
 
-IMAGEN
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/M6.JPG)
 
 De manera análoga a las líneas, esta lista se itera en el método sobrescrito _paintComponent_, pintándose cada figura de la lista en el panel de _GameFrame_.
