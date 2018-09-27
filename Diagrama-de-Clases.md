@@ -10,7 +10,7 @@ En el extremo derecho del diagrama se ven todas las clases que son utilizadas po
 
 ### Aplicación servidor
 
-![DIAGRAMA DEL SERVIDOR](Dots/ImagesWiki/servidorDiagrama.png)
+![DIAGRAMA DEL SERVIDOR](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/servidorDiagrama.png)
 
 En el diagrama de clases anterior se puede visualizar todo el programa encargado del funcionamiento del servidor. Su clases principales son _ServerController  _y _Grid_, ya que estas son el controlador de la aplicación y la estructura principal de datos respectivamente. 
 
