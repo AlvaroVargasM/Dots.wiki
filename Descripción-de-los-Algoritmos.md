@@ -4,12 +4,14 @@ Una de las funciones principales de la aplicación es la creación y detección 
 
 Cada vez que se quiera hacer una conexión entre dos puntos de la malla, se debe de verificar si esta nueva línea creará una nueva figura. En la siguiente figura (Figura 1) se muestra el algoritmo que se encarga de agregar la nueva conexión en la _connectionsList_ de ambos puntos o nodos:
 
+![FIGURA 1](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/algoritmoFigura1.png)
 (Figura 1)
 
 Se puede observar que este método retorna una _LinkedList_. Este valor de retorno será nulo en caso de que la conexión entre los puntos recibidos como parámetros no cree una nueva figura, en caso contrario retornará una lista con las posiciones que conforman la nueva figura creada.
 
 En la línea 2 y 3 se buscan y obtienen ambos nodos dentro de la estructura _Grid_ con los valores recibidos. Una vez que se obtienen ambos _LinkedListNode_ y antes de crear la conexión, se llama a la función _searchForFigure_ que, al igual que al método de la Figura 1, retorna una _LinkedList_ que puede ser nula o con enteros indicando las posiciones que conforman la figura. A continuación, en la Figura 2, el algoritmo que detecta cualquier figura creada en la malla del juego:
 
+![FIGURA 2](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/algoritmoFigura2.png)
 (Figura 2)
 
 Este método recibe tres parámetros, dos de estos son de tipo _LinkedListNode_, donde _currentDot_ es inicialmente el punto inicial de la conexión que se desea realizar, que será siendo reemplazado por medio de llamadas recursivas, mientras que _finalDot_ siempre se mantiene con el mismo valor ya que este valor es el que nos indica si una figura fue creada o no. El último parámetro es la _LinkedList_ llamada _figure_ donde se van agregando todos los puntos que conforman la figura, en caso de existir.
