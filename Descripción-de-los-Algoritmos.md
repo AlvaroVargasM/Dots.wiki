@@ -38,27 +38,27 @@ Este se sitúa en dos extremos, el controlador del server y el controlador del c
 
 A este se le pasan dos parámetros, el primero es un objeto de una clase que contenga la información que se quiera pasar y el segundo es un objeto de una clase llamada _ClassReference_, este parámetro se usará como referencia a la hora que llegue el mensaje al método de escucha. El método inicia con la creación de un socket de tipo cliente y con la conversión de los dos parámetros a _strings_ de formato JSON. Esto último se logra mediante una clase llamada _JSONUtil_ la cual se encarga de la serialización y deserialización de JSON usando la biblioteca Jackson.
 
-IMAGEN
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/Envio1.PNG)
 
 Seguido se crea una instancia de _PrintWriter_ llamada out que será el que tome los parámetros como _strings_ y los envíe al ip que se indica en el _socket_. Después de enviarlos se informa de que el mensaje fue enviado y se cierra el _socket_ y la instancia de _printWriter_. 
 
-IMAGEN
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/envio2.PNG)
 
-**Método Envío**
+**Método de Recibo**
 
 Este método se encuentra en un _thread_ y se busca que siempre se mantenga activo para así escuchar constantemente los mensajes de que le lleguen. Empieza creando un socket de tipo servidor e informa que está esperando por una conexión en el puerto que se le haya indicado. 
 
-IMAGEN
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/Recibo1.PNG)
 
 Después entra a un ciclo _while (true)_ en donde se acepta la entrada de datos, se crea una instancia de _BufferedReader_ llamada _in_, que es el encargado de leer los mensajes del método envío. Se crean dos variables que se les asigna los valores leídos por _in_. Se cierran in y la aceptación del _socket_.
 
-IMAGEN
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/Recibo2.PNG)
 
 En la última parte de este método es donde se acomodan los mensajes, recibidos. Esto sucede en un _while_ que se vuelve verdadero sólo cuando se recibieron dos mensajes, el objeto y la referencia del objeto como _strings_ de JSON y estos no son nulos.
 
 En este while lo que primero se realiza es convertir la referencia de la clase a Java, después se usa la referencia para saber a donde hay que enviar el objeto que la acompaña y se informa de la llegada del mensaje. El objeto se convierte a Java y después se usa para lo que se ocupe.
 
-IMAGEN 
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/Recibo3.PNG)
 
 
 ***
