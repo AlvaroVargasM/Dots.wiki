@@ -1,6 +1,6 @@
 ### **Aplicación cliente**
 
-IMAGEN
+![](https://github.com/AlvaroVargasM/Dots/blob/master/ImagesWiki/clienteDiagrama.png)
 
 En el diagrama de clases se puede visualizar como _ClientController_ es el centro de la aplicación del cliente, ya que es el controlador del usuario. Esta tiene 3 clases principales que instanciar: _MenuFrame_, _MainFrame_ y _ResultsFrame_.
 
@@ -18,5 +18,5 @@ _ServerController _tiene varias relaciones de uso con las siguientes clases: _Da
 
 En el caso de _Grid_, cumpliendo con la descripción de esta estructura es una lista de listas, por lo cual cumple con una relación de agregación con la clase _LinkedList _y esta, a su vez, tiene una relación de agregación con _LinkedListNode_. Esta estructura de lista enlazada se diferencia en que cada nodo tiene un atributo de clase _LinkedList_, por lo cual es otra relación de agregación entre estas dos clases.
 
-Por último, la clase _Queue _al también ser una estructura de datos lineal, su representación en el diagrama de clases es muy similar a _LinkedList_, donde _Queue _tiene una relación de agregación con _QueueNode_. La información que almacenan estos nodos es un atributo de tipo _Player_, por lo cual se mantiene una relación de agregación de _Player _con _QueueNode_
+Por último, la clase _Queue _al también ser una estructura de datos lineal, su representación en el diagrama de clases es muy similar a _LinkedList_, donde _Queue _tiene una relación de agregación con QueueNode. La información que almacenan estos nodos es un atributo de tipo _Player_, por lo cual se mantiene una relación de agregación de _Player _con _QueueNode_
 
